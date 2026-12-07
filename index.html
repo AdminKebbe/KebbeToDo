@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebbe Media – To-do</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working agency checklist, calm and quick to scan
+   IDEA: a production call sheet for Kebbe's Black Angus campaigns
+   PICTURE: the progress meter and the list itself
+   COLOUR and TYPE: Kebbe black and gold, red for Christmas, pink for New Year; Bebas Neue, Playfair, Inter
+   LAYOUT: header with progress, filter chips, task groups by date */
+:root{--bg:#faf8f4;--card:#fff;--ink:#1a1917;--muted:#5f594f;--line:#ddd5c6;--gold:#c9a35b;--acc:#8a6a2c;--xm:#9e1b24;--ny:#d81b7a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0e0d;--card:#1a1816;--ink:#f3ede2;--muted:#b9ae9c;--line:#342f29;--acc:#c9a35b;--xm:#e0515b;--ny:#ff5aac;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#0b0a09;color:#f3ede2;border-bottom:4px solid var(--gold)}
+header .in,.wrap{max-width:860px;margin:0 auto;padding:24px 20px}
+h1{font:400 clamp(40px,8vw,64px)/.95 'Bebas Neue',sans-serif;letter-spacing:2px;margin:0 0 6px}
+h1 span{color:var(--gold)}
+header p{margin:0;color:#d9cfbe}
+header p a{color:var(--gold)}
+.prog{margin-top:18px;display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:10px;background:#2a2622;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.prog b{font:400 28px/1 'Bebas Neue',sans-serif;letter-spacing:1px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.chips button{font:600 13px Inter,sans-serif;min-height:40px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{margin:28px 0 8px;font:800 21px 'Playfair Display',serif;padding-left:10px;border-left:5px solid var(--gold)}
+ul{list-style:none;padding:0;margin:0}
+li{background:var(--card);border:1px solid var(--line);margin:0 0 6px}
+label{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:start;padding:12px 14px;cursor:pointer;min-height:48px}
+input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc)}
+label span b{display:block;font-weight:600}
+label span small{color:var(--muted);font-size:13px}
+.tg{font:600 10.5px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap;color:#fff}
+.tg.xm{background:var(--xm)}.tg.ny{background:var(--ny)}
+li.done b{text-decoration:line-through;color:var(--muted)}
+li.done{opacity:.7}
+.note{font-size:13px;color:var(--muted);margin:22px 0 0}
+footer{margin-top:32px;font:600 12px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+@media (max-width:520px){label{grid-template-columns:24px 1fr}.tg{grid-column:2;justify-self:start}}
+</style></head><body>
+<header><div class="in">
+<h1>Kebbe Media <span>To-do</span></h1>
+<p>Black Angus Amwaj · <a href="https://adminkebbe.github.io/BlackAngusThanksGivingCampaign/christmas/">Christmas plan</a> · <a href="https://adminkebbe.github.io/BlackAngusNewYearCampaign/">New Year plan</a></p>
+<div class="prog"><div class="bar"><i id="fill"></i></div><b id="count">0 / 0 done</b></div>
+</div></header>
+<div class="wrap">
+<div class="chips" role="group" aria-label="Filter">
+<button data-f="all" aria-pressed="true">All</button>
+<button data-f="xm" aria-pressed="false">Christmas</button>
+<button data-f="ny" aria-pressed="false">New Year</button>
+<button data-f="open" aria-pressed="false">Still to do</button>
+</div>
+<div id="list"></div>
+<p class="note">Ticks are saved in this browser only, so other people won't see your ticks.</p>
+<footer>Kebbe Media · Your brand. Your first impression.</footer>
+</div>
+<script>
+{
+const G=[
+["This week · before Thu 10 Dec",[
+["xm","c1","Confirm the food shoot time for Thu 10 Dec","Ask the restaurant to have the dishes ready to plate"],
+["xm","c2","Get the Christmas Brunch price and menu","Needed for the brunch static and motion"],
+["xm","c3","Finish the Christmas Eve menu static","Advent-calendar layout, one door per course"],
+["xm","c4","Finish the Christmas Eve menu dish-reveal motion","Each door opens to reveal its course"],
+["xm","c5","Set posting dates for the Christmas Eve and Brunch content","6 pieces still to be scheduled"],
+["ny","n1","Send the New Year plan to the restaurant for approval","Posting dates are a draft until approved"],
+["ny","n2","Get the best-dressed competition prize","And how the winner is picked"]
+]],
+["Shoot day · Thu 10 Dec",[
+["xm","c6","Tree Lighting coverage, 6 to 8 pm","Decorations, lighting moment, Santa, kids and families, reactions"],
+["xm","c7","Christmas Eve: the six courses with their wine pours","Plus the festive table for the invitation flyer and static"],
+["xm","c8","A clean hero shot of each course","For the menu static and motion"],
+["xm","c9","Christmas Brunch dishes and table","For the brunch static and motion"]
+]],
+["After the shoot · by Mon 14 Dec",[
+["xm","c10","Edit and post the Tree Lighting coverage",""],
+["xm","c11","Design the Christmas Eve invitation flyer (motion) and static",""],
+["xm","c12","Design the Christmas Brunch static and motion","Once the price and menu are in"],
+["xm","c13","Send all Christmas artwork for approval",""],
+["ny","n3","Book the New Year pre-event shoot","Week of 21 Dec, so book by 14 Dec (1 week ahead)"],
+["ny","n4","Get the First Feast of the Year details","Price, menu, live entertainment, and confirm 1 Jan"],
+["ny","n5","Confirm what the NYE flyer shows","A price or package, or \"reservations only\""]
+]],
+["New Year content · 15 to 26 Dec",[
+["ny","n6","Make the save-the-date story","Draft date Fri 18 Dec"],
+["ny","n7","Pre-event shoot: 80s decor, photo zone, people in 80s outfits, food and drinks",""],
+["ny","n8","Design the Back to the 80s Party flyer, static and motion","Draft date Sat 26 Dec"],
+["ny","n9","Design the best-dressed competition static and story",""],
+["ny","n10","Edit the line-up reel: live duo band, dancer and DJ",""],
+["ny","n11","Edit the retro phone reel with the booking number",""],
+["ny","n12","Design the First Feast of the Year flyer, static and motion",""],
+["ny","n13","Add each New Year artwork to the plan page for approval",""],
+["ny","n14","Book coverage for 31 Dec and 1 Jan","By 24 Dec at the latest (1 week ahead)"]
+]],
+["Event days · 24 Dec to 2 Jan",[
+["xm","c14","Christmas Eve and Christmas Brunch posts go live","On the approved dates"],
+["ny","n15","Thu 31 Dec: \"Tonight\" story, then NYE coverage from 8 pm","Arrivals, band, dancer, DJ, best-dressed prize, midnight countdown"],
+["ny","n16","Fri 1 Jan: Happy New Year post, then First Feast coverage, 1 to 4 pm",""],
+["ny","n17","Sat 2 Jan: NYE recap reel with the best-dressed winner",""]
+]]
+];
+const K='kebbe-todo-v1';let done={};try{done=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+let f='all';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+function render(){
+  let all=0,n=0;
+  list.innerHTML=G.map(([h,items])=>{
+    const vis=items.filter(t=>(f==='all'||f===t[0]||(f==='open'&&!done[t[1]])));
+    return vis.length?`<h2>${esc(h)}</h2><ul>${vis.map(t=>`<li class="${done[t[1]]?'done':''}"><label><input type="checkbox" data-id="${t[1]}" ${done[t[1]]?'checked':''}><span><b>${esc(t[2])}</b>${t[3]?`<small>${esc(t[3])}</small>`:''}</span><span class="tg ${t[0]}">${t[0]==='xm'?'Christmas':'New Year'}</span></label></li>`).join('')}</ul>`:'';
+  }).join('')||'<p>All done.</p>';
+  G.forEach(([,items])=>items.forEach(t=>{all++;if(done[t[1]])n++}));
+  document.getElementById('fill').style.width=(all?n/all*100:0)+'%';
+  document.getElementById('count').textContent=`${n} / ${all} done`;
+}
+list.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];try{localStorage.setItem(K,JSON.stringify(done))}catch(x){}render()});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+render();
+}
+</script>
+</body></html>
